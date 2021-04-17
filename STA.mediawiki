@@ -64,3 +64,17 @@ Timing Constraints
             -fall_through through_list
 
  # Gives a name to the specified group of paths.
+
+set_clock_gating_check -setup setup_value
+                       -hold  hold_value
+                       -rise
+                       -fall
+                       -high
+                       -low
+
+ # Provides the ability to specify a clock gating check on any object.
+ # Clock gating checks are performed only on gates that get a clock signal.
+ # By default, the setup and hold values are 0.
+ Examples:
+   set_clock_gating_check -setup 0.15 -hold 0.05 [get_clocks ck20m]
+   set_clock_gating_check -hold 0.3 [get_cells U0/clk_divider/UAND1]
