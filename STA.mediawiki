@@ -65,12 +65,12 @@ Timing Constraints
 
  # Gives a name to the specified group of paths.
 
-set_clock_gating_check -setup setup_value
-                       -hold  hold_value
-                       -rise
-                       -fall
-                       -high
-                       -low
+ set_clock_gating_check -setup setup_value
+                        -hold  hold_value
+                        -rise
+                        -fall
+                        -high
+                        -low
 
  # Provides the ability to specify a clock gating check on any object.
  # Clock gating checks are performed only on gates that get a clock signal.
