@@ -35,3 +35,17 @@ Timing Constraints
  # Defines an internally generated clock.
  # If no -name is specified, the clock name is that of the first source object.
  # The source of the generated clock, specified by -source, is a pin or port in the design.
+ # If more than one clock feeds the source node, the -master_clock option must be used to specify which of these clocks to use as the source
+ # of the generated clock.
+ # The -divide_by option can be used to specify the clock division factor; similarly for -multiply_by.
+ # The -duty_cycle can be used to specify the new duty cycle for clock multiplication.
+ # The -invert option can be specified if the phase of the clock has been inverted.
+ # Instead of using clock multiplication or division, clock generation can also be specified using -edges and -edge_shift options.
+ # The -edges option specifies a list of three numbers specifying the edges of the master clock edges to use for the first rising edge, the
+ # next falling edge, the next rising edge. For example, a clock divider can be specified as -divide_by 2 or as -edges {1 3 5}.
+ # The -edge_shift option can be used in conjunction with the -edges option to specify an amount to shift for each of the three edges.
+ # -edge_shift {2.2 2.2 2.2} {rising edge delay 2.2ns, falling edge delay 2.2ns, rising edge delay 2.2ns}
+ Examples:
+   create_generated_clock -divide_by 2 -source [get_ports sys_clk] -name gen_sys_clk [get_pins UFF/Q]
+   create_generated_clock -add -invert -edges {1 2 8} -source [get_ports milk] -name gen_clk_div
+   create_generated_clock -multiply_by 3 -source [get_ports ref_clk] -master_clock clk10MHz [get_pins UPLL/CLKOUT] -name gen_pll_clk
