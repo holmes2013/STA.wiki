@@ -49,3 +49,18 @@ Timing Constraints
    create_generated_clock -divide_by 2 -source [get_ports sys_clk] -name gen_sys_clk [get_pins UFF/Q]
    create_generated_clock -add -invert -edges {1 2 8} -source [get_ports milk] -name gen_clk_div
    create_generated_clock -multiply_by 3 -source [get_ports ref_clk] -master_clock clk10MHz [get_pins UPLL/CLKOUT] -name gen_pll_clk
+
+ group_path -name         group_name
+            -default
+            -weight       weight_value
+            -from         from_list
+            -rise_from    from_list
+            -fall_from    from_list
+            -to           to_list
+            -rise_to      to_list
+            -fall_to      to_list
+            -through      through_list
+            -rise_through through_list
+            -fall_through through_list
+
+ # Gives a name to the specified group of paths.
