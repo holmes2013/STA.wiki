@@ -1,0 +1,37 @@
+Timing Constraints
+
+ create_clock -period   period_value
+              -name     clock_name
+              -waveform edge_list
+              -add      
+              [source_objects]
+
+ # Defines a clock.
+ # When clock_name is not specified, the clock name is the name of the first source_objects.
+ # The -period option specifies the clock period.
+ # The -add option is used to create a clock at a pin that already has an existing clock definition. Else if this option is not used, this 
+ # clock definition overrides any other existing clock definition at that node.
+ # The -waveform option specifies the rising edge and falling edge (duty cycle) of the clock. The default is (0, period/2). If a clock
+ # definition is on a path after another clock, then it blocks the previous clock from that point onwards.
+ Examples:
+   create_clock -period 20 -waveform {0 6} -name SYS_CLK [get_ports SYS_CLK]
+   # created a clock of period 20ns with rising edge at 0ns and the falling edge at 6ns.
+   create_clock -name CPU_CLK -period 2.33 -add [get_ports CPU_CLK]
+   # Adds the clock definition to the port without overriding any existing clock definitions.
+
+ create_generated_clock -name         clock_name
+                        -source       master_pin
+                        -edges        edge_list
+                        -divide_by    factor
+                        -multiply_by  factor
+                        -duty_cycle   percent
+                        -invert
+                        -edge_shift   shift_list
+                        -add
+                        -master_clock clock
+                        -combinational
+                        [source_objects]
+
+ # Defines an internally generated clock.
+ # If no -name is specified, the clock name is that of the first source object.
+ # The source of the generated clock, specified by -source, is a pin or port in the design.
